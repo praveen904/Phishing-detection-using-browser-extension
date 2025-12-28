@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Phishing Detection</h1>
+        </div>
+        
+        <div class="status-card" id="statusCard">
+            <div class="status-icon" id="statusIcon">🔍</div>
+            <div class="status-text" id="statusText">Analyzing URL...</div>
+            <div class="url-display" id="urlDisplay">-</div>
+        </div>
+
+        <div class="details-section" id="detailsSection" style="display: none;">
+            <h3>Analysis Details</h3>
+            <div class="detail-item">
+                <span class="detail-label">Risk Score:</span>
+                <span class="detail-value" id="riskScore">-</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Issues Found:</span>
+                <span class="detail-value" id="issuesFound">-</span>
+            </div>
+            <div class="issues-list" id="issuesList"></div>
+        </div>
+
+        <div class="actions">
+            <button id="analyzeBtn" class="btn btn-primary">Analyze Current Page</button>
+            <button id="settingsBtn" class="btn btn-secondary">Settings</button>
+        </div>
+
+        <div class="footer">
+            <small>Stay safe online! 🔒</small>
+        </div>
+        
+        <div id="errorMessage" style="display: none; background: #fee; color: #c33; padding: 10px; margin-top: 10px; border-radius: 6px; font-size: 12px;"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+

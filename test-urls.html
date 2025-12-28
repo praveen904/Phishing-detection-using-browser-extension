@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection - Test URLs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .url-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .url-card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .url-card.safe {
+            border-left-color: #84fab0;
+        }
+        .url-card.suspicious {
+            border-left-color: #fbc2eb;
+        }
+        .url-card.danger {
+            border-left-color: #fa709a;
+        }
+        .url-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+        .url-link:hover {
+            text-decoration: underline;
+        }
+        .url-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .expected-result {
+            color: #555;
+            font-size: 13px;
+            font-style: italic;
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Phishing Detection Extension - Test Page</h1>
+        <p class="subtitle">Test URLs for Your Extension</p>
+
+        <div class="instructions">
+            <h3>📋 How to Test:</h3>
+            <ol>
+                <li>Make sure your extension is installed and enabled</li>
+                <li>Click on any URL below to navigate to it</li>
+                <li>Click the extension icon in your browser toolbar</li>
+                <li>Click "Analyze Current Page" to see the detection results</li>
+                <li>Check if the extension correctly identifies safe vs suspicious URLs</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2 class="section-title">✅ Safe URLs (Should Pass)</h2>
+            
+            <div class="url-card safe">
+                <a href="https://www.google.com" class="url-link" target="_blank">https://www.google.com</a>
+                <div class="url-description">Legitimate search engine</div>
+                <div class="expected-result">Expected: ✅ Safe URL, Low risk score (0-30)</div>
+            </div>
+
+            <div class="url-card safe">
+                <a href="https://www.github.com" class="url-link" target="_blank">https://www.github.com</a>
+                <div class="url-description">Legitimate code hosting platform</div>
+                <div class="expected-result">Expected: ✅ Safe URL, Low risk score</div>
+            </div>
+
+            <div class="url-card safe">
+                <a href="https://www.microsoft.com" class="url-link" target="_blank">https://www.microsoft.com</a>
+                <div class="url-description">Legitimate tech company</div>
+                <div class="expected-result">Expected: ✅ Safe URL, Low risk score</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="section-title">⚠️ Suspicious URLs (Should Flag)</h2>
+            
+            <div class="url-card suspicious">
+                <a href="https://bit.ly/example123" class="url-link" target="_blank">https://bit.ly/example123</a>
+                <div class="url-description">URL shortening service</div>
+                <div class="expected-result">Expected: ⚠️ Warning - URL shortening service detected (Risk: 20+)</div>
+            </div>
+
+            <div class="url-card suspicious">
+                <a href="http://example.tk/login" class="url-link" target="_blank">http://example.tk/login</a>
+                <div class="url-description">Suspicious TLD + HTTP (not secure)</div>
+                <div class="expected-result">Expected: ⚠️ Warning - Suspicious TLD + HTTP (Risk: 45+)</div>
+            </div>
+
+            <div class="url-card suspicious">
+                <a href="http://192.168.1.1/login" class="url-link" target="_blank">http://192.168.1.1/login</a>
+                <div class="url-description">IP address instead of domain</div>
+                <div class="expected-result">Expected: ⚠️ Warning - IP address detected (Risk: 30+)</div>
+            </div>
+
+            <div class="url-card suspicious">
+                <a href="https://example.com/verify-account-urgent-update" class="url-link" target="_blank">https://example.com/verify-account-urgent-update</a>
+                <div class="url-description">Suspicious keywords in URL</div>
+                <div class="expected-result">Expected: ⚠️ Warning - Suspicious keywords found (Risk: 15+)</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2 class="section-title">🚨 High Risk URLs (Should Flag as Phishing)</h2>
+            
+            <div class="url-card danger">
+                <a href="http://example.tk/verify-account-urgent" class="url-link" target="_blank">http://example.tk/verify-account-urgent</a>
+                <div class="url-description">Multiple red flags: Suspicious TLD + HTTP + Keywords</div>
+                <div class="expected-result">Expected: 🚨 PHISHING DETECTED (Risk: 70+)</div>
+            </div>
+
+            <div class="url-card danger">
+                <a href="http://192.168.1.1/verify-login-update" class="url-link" target="_blank">http://192.168.1.1/verify-login-update</a>
+                <div class="url-description">IP address + HTTP + Suspicious keywords</div>
+                <div class="expected-result">Expected: 🚨 PHISHING DETECTED (Risk: 70+)</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background: #e7f3ff; border-radius: 8px;">
+            <h3 style="color: #0066cc; margin-bottom: 10px;">💡 Testing Tips:</h3>
+            <ul style="color: #0066cc; margin-left: 20px;">
+                <li>After clicking a URL, wait for the page to load</li>
+                <li>Check if a warning banner appears at the top for suspicious URLs</li>
+                <li>Use the extension popup to see detailed analysis</li>
+                <li>Compare the risk scores and issues found</li>
+                <li>Test with your own URLs to see how it performs</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
+
